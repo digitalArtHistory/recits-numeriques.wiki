@@ -85,7 +85,7 @@ Pour créer un carrousel on peut mettre les composants à la suite les uns des a
 
 ---
 
-## Visualiseur sans IIIF (`ve-graphic`)
+### Visualiseur sans IIIF (`ve-graphic`)
 
 ➡️ Voir [Documentation sur les composants Graphic](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Graphic-Tag)
 
@@ -103,6 +103,17 @@ On ne peut pas créer de carrousel comme avec les images issues de serveurs IIIF
 
 
 ---
+
+### Élément embarqué (`ve-iframe`)
+
+Un seul attribut pour ce composant : `src` pour indiquer la source de l'élément à embarquer.
+
+Il peut s'agir d'une page web, d'une vidéo youtube ou encore d'un fichier brut (json ou txt par exemple) hébergé en ligne. On ne peut pas combiner plusieurs éléments embarqués comme pour créer un carrousel.
+
+```html
+<param ve-iframe 
+    src="https://www.youtube.com/embed/5fJDslITV34">
+```
 
 
 
