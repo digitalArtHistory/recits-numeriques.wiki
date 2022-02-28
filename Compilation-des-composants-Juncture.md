@@ -6,7 +6,7 @@
 
 ## Récapitulatif des Tags pour créer des composants interactifs
 
-### Visualiseur IIIF
+### Visualiseur IIIF (`ve-image`)
 
 ➡️ voir [Options pour le visualiseur IIIF](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Image-Tag#options)
 ➡️ voir [Options avancées](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Image-Tag#interactions)
@@ -33,7 +33,6 @@ Ajouter texte alternatif et description (inutile avec manifest):
     label=""
     description=""
 >
-
 ```
 
 Ajouter la licence : 
@@ -58,7 +57,8 @@ Autres options:
 | `seq` | The seq attribute can be used to select a specific image in a manifest if there is more than one image, such as in a book manifest. This attribute accepts the sequence or page number of the desired image. |
 
 Exemples :  
-```
+
+``` html
 # manifest de la BnF avec une seule image
 <param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53125897q/manifest.json" 
     license="CC BY-SA">
@@ -75,8 +75,36 @@ Exemples :
     fit="contain">
 ```
 
+Pour créer un carrousel on peut mettre les composants à la suite les uns des autres :  
+
+``` html
+<param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53125897q/manifest.json" license="CC BY-SA">
+<param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b10539087h/manifest.json" license="CC BY-SA" seq="10">
+<param ve-image url="https://gallica.bnf.fr/iiif/ark:/12148/btv1b10539087h/f18/full/1500/0/native.jpg" license="CC BY-SA" description="Le Nouvel Opéra de Paris" fit="contain">
+```
 
 ---
+
+## Visualiseur sans IIIF (`ve-graphic`)
+
+➡️ Voir [Documentation sur les composants Graphic](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Graphic-Tag)
+
+Le visualiseur d'images locales est relativement simple
+
+``` html
+<param ve-graphic
+    url="" # chemin local vers image ou url vers image en ligne
+    title="" # titre de l'image
+>
+```
+<!-- pour moi la balise title de s'affiche pas... -->
+
+On ne peut pas créer de carrousel comme avec les images issues de serveurs IIIF.
+
+
+---
+
+
 
 
 
