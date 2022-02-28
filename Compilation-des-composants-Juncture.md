@@ -145,6 +145,40 @@ Trois attributs pour ce composant `id`, `title` et `start`.
 
 ---
 
+### Frise chronologique avec TimelineJS (`ve-knightlab-timeline`)
+
+Ici le plus gros consiste à construire la frise avec Knightlab en suivant les instructions données ici : https://timeline.knightlab.com/#make
+
+Knightlab fournit une URL au format suivant (la liste des paramètres peut varier) :  
+``` 
+https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?
+    source={id de la source}&
+    lang={langue, 'en' par défaut}&
+    font={font, 'Default' par défaut}&
+    timenav_position={bottom|top}&
+    hash_bookmark={true|false}&
+    initial_zoom={niveau de zoom}&
+    start_at_slide={# de la slide de départ, 0 par défaut}&
+    height={hauteur de la frise, 650 par défaut}
+```
+
+Chacun de ces éléments peut être redistribué dans les attribues de l'éléments `ve-knightlab-timeline`. On a donc les attributs `source`, `timenav-position`, `initial-zoom` et `height` correspondant à une partie des options listées ci-dessus. L'attribut `hash-bookmark` permet de créer des liens URL pour chaque étape de la frise. 
+
+```html
+<param ve-knightlab-timeline
+    source="" # id de la frise
+    timenav-position="" # position de la frise (top ou bottom)
+    hash-bookmark="" # création de liens unique pour chaque slide de la frise (true ou false)
+    initial-zoom="" # échelle de zoom 
+    height="" # hauteur de la frise en pixel
+>
+```
+
+
+Notons qu'on obtient le même résultat avec `ve-iframe` et l'URL fournie par Knightlab (avec même plus d'option de personnalisations).
+
+---
+
 ## Pas encore testés :  
 
 - Map (`ve-map`) et Map Layer (`ve-map-layer`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Map-Tag et https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Map-Layer-Tag
