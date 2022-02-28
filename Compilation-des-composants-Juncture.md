@@ -101,10 +101,20 @@ Le visualiseur d'images locales est relativement simple
 
 On ne peut pas créer de carrousel comme avec les images issues de serveurs IIIF.
 
+---
+
+### Visualiseur interactif de données tabulaires (`ve-tabulator`)
+
+Un seul attribut pour ce composant : `src` pour indiquer la source vers un fichiers tabulaire brut (CSV, TSV...)
+
+```html
+<param ve-iframe 
+    src="https://raw.githubusercontent.com/HTR-United/htr-united/master/statistics.csv">
+```
 
 ---
 
-### Élément embarqué (`ve-iframe`)
+### Élément HTML embarqué (`ve-iframe`)
 
 Un seul attribut pour ce composant : `src` pour indiquer la source de l'élément à embarquer.
 
@@ -114,6 +124,33 @@ Il peut s'agir d'une page web, d'une vidéo youtube ou encore d'un fichier brut 
 <param ve-iframe 
     src="https://www.youtube.com/embed/5fJDslITV34">
 ```
+
+Pour embarquer des vidéos, il est aussi possible d'utiliser `ve-video`.
+
+---
+
+### Affichage de vidéo Youtube (`ve-video`)
+
+Trois attributs pour ce composant `id`, `title` et `start`.
+
+```html
+<param ve-video 
+    id="" # identifiant de la vidéo Youtube, par exemple pour https://www.youtube.com/5fJDslITV34, "5fJDslITV34"
+    title="" # titre de la vidéo
+    start="" # 0 par défaut, permet de débuter la vidéo ailleurs qu'au début
+>
+```
+<!-- je vois pas trop l'intérêt par rapport à `ve-iframe` -->
+
+
+---
+
+## Pas encore testés :  
+
+- Map (`ve-map`) et Map Layer (`ve-map-layer`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Map-Tag et https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Map-Layer-Tag
+- Network (`ve-vis-network`, `ve-d3plus-network`, & `ve-d3plus-ring-network`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Network-Tags
+- Knightlab Timeline (`ve-knightlab-timeline`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Knightlab-Timeline-Tag
+<!-- - Plant Specimen (`ve-plant-specimen`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Plant-Specimen-Tag -->
 
 
 
