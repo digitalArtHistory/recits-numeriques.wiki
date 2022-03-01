@@ -175,7 +175,7 @@ Chacun de ces éléments peut être redistribué dans les attribues de l'éléme
 ```
 
 
-Notons qu'on obtient le même résultat avec `ve-iframe` et l'URL fournie par Knightlab (avec même plus d'option de personnalisations).
+Notons qu'on obtient le même résultat avec `ve-iframe` et l'URL fournie par Knightlab (avec même plus d'options de personnalisation).
 
 ---
 
