@@ -1,1 +1,1 @@
-➡️ Voir [Compilation des composants Juncture](Compilation-des-composants-Juncture)
+➡️ Voir [Compilation des composants Juncture](Compilation-de-la-doc-des-composants-Juncture)
