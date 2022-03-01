@@ -183,7 +183,6 @@ Notons qu'on obtient le même résultat avec `ve-iframe` et l'URL fournie par Kn
 
 - Map (`ve-map`) et Map Layer (`ve-map-layer`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Map-Tag et https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Map-Layer-Tag
 - Network (`ve-vis-network`, `ve-d3plus-network`, & `ve-d3plus-ring-network`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Network-Tags
-- Knightlab Timeline (`ve-knightlab-timeline`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Knightlab-Timeline-Tag
 <!-- - Plant Specimen (`ve-plant-specimen`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Plant-Specimen-Tag -->
 
 
