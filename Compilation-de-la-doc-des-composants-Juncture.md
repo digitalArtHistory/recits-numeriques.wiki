@@ -26,7 +26,7 @@ Le visualiseur d'images locales est relativement simple
 
 ``` html
 <param ve-graphic
-    url=""
+    url="" https://www.hmb.ch/en/museums/objects-in-the-collection/details/s/golden-figure-of-king-david-from-the-treasury-of-basle-munster/
     title="">
 ```
 
