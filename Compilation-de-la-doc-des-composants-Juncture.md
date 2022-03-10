@@ -6,7 +6,7 @@
 
 ## Récapitulatif des Tags pour créer des composants interactifs
 
----
+
 
 ### Visualiseur basique (`ve-graphic`)
 
