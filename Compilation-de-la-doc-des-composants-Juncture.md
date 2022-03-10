@@ -22,7 +22,9 @@ Le visualiseur d'images locales est relativement simple
 ```
 <!-- pour moi la balise title de s'affiche pas... -->
 
-```
+**Copiez ce bloc-ci :** 
+
+``` html
 <param ve-graphic
     url=""
     title="">
