@@ -16,7 +16,7 @@ Le visualiseur d'images locales est relativement simple
 
 ``` html
 <param ve-graphic
-    url="" # chemin local vers image ou url vers image en ligne
+    url="" # https://www.hmb.ch/en/museums/objects-in-the-collection/details/s/golden-figure-of-king-david-from-the-treasury-of-basle-munster/
     title="" # titre de l'image
 >
 ```
@@ -26,7 +26,7 @@ Le visualiseur d'images locales est relativement simple
 
 ``` html
 <param ve-graphic
-    url="" https://www.hmb.ch/en/museums/objects-in-the-collection/details/s/golden-figure-of-king-david-from-the-treasury-of-basle-munster/
+    url="" 
     title="">
 ```
 
