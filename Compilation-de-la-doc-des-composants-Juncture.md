@@ -25,15 +25,16 @@ Le visualiseur d'images locales est relativement simple
 **Copiez ce bloc-ci :** 
 
 ``` html
-<param ve-graphic
-    url="" 
-    title="">
+<param ve-graphic url="" title="">
 ```
 
-On ne peut pas créer de carrousel comme avec les images issues de serveurs IIIF.
+**Exemple**
 
+``` html
+<param ve-graphic url="https://upload.wikimedia.org/wikipedia/commons/c/c8/Gargouilles_%28RA_549%29_3.jpg">
+```
 
-
+---
 
 ### Visualiseur IIIF (`ve-image`)
 
