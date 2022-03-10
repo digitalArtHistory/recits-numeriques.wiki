@@ -6,6 +6,33 @@
 
 ## Récapitulatif des Tags pour créer des composants interactifs
 
+---
+
+### Visualiseur sans IIIF (`ve-graphic`)
+
+➡️ Voir [Documentation sur les composants Graphic](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Graphic-Tag)
+
+Le visualiseur d'images locales est relativement simple
+
+``` html
+<param ve-graphic
+    url="" # chemin local vers image ou url vers image en ligne
+    title="" # titre de l'image
+>
+```
+<!-- pour moi la balise title de s'affiche pas... -->
+
+```
+<param ve-graphic
+    url=""
+    title="">
+```
+
+On ne peut pas créer de carrousel comme avec les images issues de serveurs IIIF.
+
+
+
+
 ### Visualiseur IIIF (`ve-image`)
 
 ➡️ voir [Options pour le visualiseur IIIF](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Image-Tag#options)
@@ -82,24 +109,6 @@ Pour créer un carrousel on peut mettre les composants à la suite les uns des a
 <param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b10539087h/manifest.json" license="CC BY-SA" seq="10">
 <param ve-image url="https://gallica.bnf.fr/iiif/ark:/12148/btv1b10539087h/f18/full/1500/0/native.jpg" license="CC BY-SA" description="Le Nouvel Opéra de Paris" fit="contain">
 ```
-
----
-
-### Visualiseur sans IIIF (`ve-graphic`)
-
-➡️ Voir [Documentation sur les composants Graphic](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Graphic-Tag)
-
-Le visualiseur d'images locales est relativement simple
-
-``` html
-<param ve-graphic
-    url="" # chemin local vers image ou url vers image en ligne
-    title="" # titre de l'image
->
-```
-<!-- pour moi la balise title de s'affiche pas... -->
-
-On ne peut pas créer de carrousel comme avec les images issues de serveurs IIIF.
 
 ---
 
