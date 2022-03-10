@@ -14,9 +14,9 @@
 
 Le visualiseur d'images locales est relativement simple
 
-`<param ve-graphic
+<param ve-graphic
     url="" # https://www.hmb.ch/en/museums/objects-in-the-collection/details/s/golden-figure-of-king-david-from-the-treasury-of-basle-munster/
-    title="" # titre de l'image>`
+    title="" # titre de l'image>
 <!-- pour moi la balise title de s'affiche pas... -->
 
 **Copiez ce bloc-ci :** 
