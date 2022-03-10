@@ -8,7 +8,7 @@
 
 ---
 
-### Visualiseur sans IIIF (`ve-graphic`)
+### Visualiseur basique (`ve-graphic`)
 
 ➡️ Voir [Documentation sur les composants Graphic](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Graphic-Tag)
 
@@ -33,6 +33,83 @@ Le visualiseur d'images locales est relativement simple
 ``` html
 <param ve-graphic url="https://upload.wikimedia.org/wikipedia/commons/c/c8/Gargouilles_%28RA_549%29_3.jpg">
 ```
+
+---
+
+
+### Visualiseur interactif de données tabulaires (`ve-tabulator`)
+
+Un seul attribut pour ce composant : `src` pour indiquer la source vers un fichiers tabulaire brut (CSV, TSV...)
+
+```html
+<param ve-iframe 
+    src="https://raw.githubusercontent.com/HTR-United/htr-united/master/statistics.csv">
+```
+
+---
+
+### Élément HTML embarqué (`ve-iframe`)
+
+Un seul attribut pour ce composant : `src` pour indiquer la source de l'élément à embarquer.
+
+Il peut s'agir d'une page web, d'une vidéo youtube ou encore d'un fichier brut (json ou txt par exemple) hébergé en ligne. On ne peut pas combiner plusieurs éléments embarqués comme pour créer un carrousel.
+
+```html
+<param ve-iframe 
+    src="https://www.youtube.com/embed/5fJDslITV34">
+```
+
+Pour embarquer des vidéos, il est aussi possible d'utiliser `ve-video`.
+
+---
+
+### Affichage de vidéo Youtube (`ve-video`)
+
+Trois attributs pour ce composant `id`, `title` et `start`.
+
+```html
+<param ve-video 
+    id="" # identifiant de la vidéo Youtube, par exemple pour https://www.youtube.com/5fJDslITV34, "5fJDslITV34"
+    title="" # titre de la vidéo
+    start="" # 0 par défaut, permet de débuter la vidéo ailleurs qu'au début
+>
+```
+<!-- je vois pas trop l'intérêt par rapport à `ve-iframe` -->
+
+
+---
+
+### Frise chronologique avec TimelineJS (`ve-knightlab-timeline`)
+
+Ici le plus gros consiste à construire la frise avec Knightlab en suivant les instructions données ici : https://timeline.knightlab.com/#make
+
+Knightlab fournit une URL au format suivant (la liste des paramètres peut varier) :  
+``` 
+https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?
+    source={id de la source}&
+    lang={langue, 'en' par défaut}&
+    font={font, 'Default' par défaut}&
+    timenav_position={bottom|top}&
+    hash_bookmark={true|false}&
+    initial_zoom={niveau de zoom}&
+    start_at_slide={# de la slide de départ, 0 par défaut}&
+    height={hauteur de la frise, 650 par défaut}
+```
+
+Chacun de ces éléments peut être redistribué dans les attribues de l'éléments `ve-knightlab-timeline`. On a donc les attributs `source`, `timenav-position`, `initial-zoom` et `height` correspondant à une partie des options listées ci-dessus. L'attribut `hash-bookmark` permet de créer des liens URL pour chaque étape de la frise. 
+
+```html
+<param ve-knightlab-timeline
+    source="" # id de la frise
+    timenav-position="" # position de la frise (top ou bottom)
+    hash-bookmark="" # création de liens unique pour chaque slide de la frise (true ou false)
+    initial-zoom="" # échelle de zoom 
+    height="" # hauteur de la frise en pixel
+>
+```
+
+
+Notons qu'on obtient le même résultat avec `ve-iframe` et l'URL fournie par Knightlab (avec même plus d'options de personnalisation).
 
 ---
 
@@ -114,80 +191,6 @@ Pour créer un carrousel on peut mettre les composants à la suite les uns des a
 ```
 
 ---
-
-### Visualiseur interactif de données tabulaires (`ve-tabulator`)
-
-Un seul attribut pour ce composant : `src` pour indiquer la source vers un fichiers tabulaire brut (CSV, TSV...)
-
-```html
-<param ve-iframe 
-    src="https://raw.githubusercontent.com/HTR-United/htr-united/master/statistics.csv">
-```
-
----
-
-### Élément HTML embarqué (`ve-iframe`)
-
-Un seul attribut pour ce composant : `src` pour indiquer la source de l'élément à embarquer.
-
-Il peut s'agir d'une page web, d'une vidéo youtube ou encore d'un fichier brut (json ou txt par exemple) hébergé en ligne. On ne peut pas combiner plusieurs éléments embarqués comme pour créer un carrousel.
-
-```html
-<param ve-iframe 
-    src="https://www.youtube.com/embed/5fJDslITV34">
-```
-
-Pour embarquer des vidéos, il est aussi possible d'utiliser `ve-video`.
-
----
-
-### Affichage de vidéo Youtube (`ve-video`)
-
-Trois attributs pour ce composant `id`, `title` et `start`.
-
-```html
-<param ve-video 
-    id="" # identifiant de la vidéo Youtube, par exemple pour https://www.youtube.com/5fJDslITV34, "5fJDslITV34"
-    title="" # titre de la vidéo
-    start="" # 0 par défaut, permet de débuter la vidéo ailleurs qu'au début
->
-```
-<!-- je vois pas trop l'intérêt par rapport à `ve-iframe` -->
-
-
----
-
-### Frise chronologique avec TimelineJS (`ve-knightlab-timeline`)
-
-Ici le plus gros consiste à construire la frise avec Knightlab en suivant les instructions données ici : https://timeline.knightlab.com/#make
-
-Knightlab fournit une URL au format suivant (la liste des paramètres peut varier) :  
-``` 
-https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?
-    source={id de la source}&
-    lang={langue, 'en' par défaut}&
-    font={font, 'Default' par défaut}&
-    timenav_position={bottom|top}&
-    hash_bookmark={true|false}&
-    initial_zoom={niveau de zoom}&
-    start_at_slide={# de la slide de départ, 0 par défaut}&
-    height={hauteur de la frise, 650 par défaut}
-```
-
-Chacun de ces éléments peut être redistribué dans les attribues de l'éléments `ve-knightlab-timeline`. On a donc les attributs `source`, `timenav-position`, `initial-zoom` et `height` correspondant à une partie des options listées ci-dessus. L'attribut `hash-bookmark` permet de créer des liens URL pour chaque étape de la frise. 
-
-```html
-<param ve-knightlab-timeline
-    source="" # id de la frise
-    timenav-position="" # position de la frise (top ou bottom)
-    hash-bookmark="" # création de liens unique pour chaque slide de la frise (true ou false)
-    initial-zoom="" # échelle de zoom 
-    height="" # hauteur de la frise en pixel
->
-```
-
-
-Notons qu'on obtient le même résultat avec `ve-iframe` et l'URL fournie par Knightlab (avec même plus d'options de personnalisation).
 
 ---
 
