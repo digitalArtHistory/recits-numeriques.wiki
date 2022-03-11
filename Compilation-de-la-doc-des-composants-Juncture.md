@@ -72,7 +72,7 @@ Pour ajouter des vidéos YouTube, on utilise l’élément `<param ve-video />` 
 
 Pour afficher un tableau de données, on utilise l’élément `ve-tabulator`. Cet élément ne possède qu’un seul attribut : `url`.
 
-- `url` lien ou chemin vers un fichier tabulaire brut (CSV, TSV...)[^1]
+- `url` lien ou chemin vers un fichier tabulaire brut (CSV, TSV...)[^1].
 
 **Exemple**
 
@@ -166,7 +166,8 @@ On utilise l’élément `<param ve-image />` et l’attribut `url=""` pour indi
 
 **Copiez ce bloc-ci**
 ```html
-<param ve-image url="" />
+<param ve-image 
+    url="" />
 ```
 
 #### Visualiseur IIIF via un manifest IIIF
@@ -177,7 +178,8 @@ On utilise l’élément `<param ve-image />` et l’attribut `manifest=""` pour
 
 **Exemple**
 ```html
-<param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53197052n/manifest.json" />
+<param ve-image 
+    manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53197052n/manifest.json" />
 ```
 
 **Copiez ce bloc-ci**
@@ -189,14 +191,17 @@ Lorsqu’un manifest liste plusieurs image, Juncture n’en affiche qu’une, pa
 
 **Exemple**
 ```html
-<param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/bpt6k877400g/manifest.json" />
+<param ve-image 
+    manifest="https://gallica.bnf.fr/iiif/ark:/12148/bpt6k877400g/manifest.json" />
 ```
 
 Pour choisir quelle image doit être affichée, on utilise l’attribut `seq`. Attention, certains manifests ne sont malheureusement pas compatibles avec cette option.  
 
 **Exemple**
 ```html
-<param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/bpt6k877400g/manifest.json" seq="98" />
+<param ve-image 
+    manifest="https://gallica.bnf.fr/iiif/ark:/12148/bpt6k877400g/manifest.json" 
+    seq="98" />
 ```
 
 
@@ -210,7 +215,11 @@ Plusieurs attributs peuvent être ajoutées, quelle que soit l’approche adopt�
 
 **Exemple**
 ```html
-<param ve-image url="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53197052n/f1/full/full/0/native.jpg" label="Maison à construire soi-même" description="Page issue du Journal des Enfants" license="CC BY-SA" />
+<param ve-image 
+    url="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53197052n/f1/full/full/0/native.jpg" 
+    label="Maison à construire soi-même" 
+    description="Page issue du Journal des Enfants" 
+    license="CC BY-SA" />
 ```
 
 **Copiez ce bloc-ci**
@@ -272,4 +281,4 @@ Ensuite on continue
 
 ## Notes
 
-[^1] Pour savoir comment exporter un CSV ou un TSV depuis Microsoft Excel : https://support.microsoft.com/fr-fr/office/importer-ou-exporter-des-fichiers-texte-txt-ou-csv-5250ac4c-663c-47ce-937b-339e391393ba
+[^1]: Pour savoir comment exporter un CSV ou un TSV depuis Microsoft Excel : https://support.microsoft.com/fr-fr/office/importer-ou-exporter-des-fichiers-texte-txt-ou-csv-5250ac4c-663c-47ce-937b-339e391393ba
