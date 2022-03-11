@@ -242,7 +242,7 @@ Autres options:
 | `seq` | The seq attribute can be used to select a specific image in a manifest if there is more than one image, such as in a book manifest. This attribute accepts the sequence or page number of the desired image. |
 
 
-### Faire un carrousel d’image
+### Faire un carrousel d’images
 Il est possible de créer un carrousel en plaçant plusieurs éléments `<param ve-image>` à la suite les uns des autres. Attention, sans ligne vide entre chaque bloc. 
 
 **Exemple**
