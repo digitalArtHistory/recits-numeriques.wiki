@@ -45,7 +45,7 @@ Pour ajouter des images fixes, on utilise l’élément `<param ve-graphic />` a
 
 ### Affichage de vidéo YouTube (`ve-video`)
 
-Pour ajouter des vidéos YouTube, on utilise l’élément `<param ve-video />` avec les attributs `id`, `title` et `start`. L’attribut `id` permet d'indiquer l'identifiant de la vidéo YouTube : par exemple pour la vidéo "https://youtu.be/a3ta5Q3ITUc", l’identifiant est "a3ta5Q3ITUc". L’attribut `title` permet d’indiquer le titre de la vidéo, et enfin `start` permet de préciser à quelle seconde déclencher la vidéo.  
+Pour ajouter des vidéos YouTube, on utilise l’élément `<param ve-video />` avec les attributs `id`, `title` et `start`. L’attribut `id` permet d’indiquer l’identifiant de la vidéo YouTube : par exemple pour la vidéo "https://youtu.be/a3ta5Q3ITUc", l’identifiant est "a3ta5Q3ITUc". L’attribut `title` permet d’indiquer le titre de la vidéo, et enfin `start` permet de préciser à quelle seconde déclencher la vidéo.  
 
 - `id` identifiant de la vidéo YouTube
 - `title` titre de la vidéo
@@ -70,7 +70,7 @@ Pour ajouter des vidéos YouTube, on utilise l’élément `<param ve-video />` 
 
 ### Visualiseur interactif de données tabulaires (`ve-tabulator`)
 
-Pour afficher un tableau de données, on utilise l'élément `ve-tabulator`. Cet élément ne possède qu'un seul attribut : `url`.
+Pour afficher un tableau de données, on utilise l’élément `ve-tabulator`. Cet élément ne possède qu’un seul attribut : `url`.
 
 - `url` lien ou chemin vers un fichier tabulaire brut (CSV, TSV...)[^1]
 
@@ -93,7 +93,7 @@ Pour afficher un tableau de données, on utilise l'élément `ve-tabulator`. Cet
 
 Les iframes permettent d’intégrer très simplement du contenu web à l’intérieur d’une page web. Il peut s’agir d’une page web, d’une vidéo YouTube ou encore d’un fichier brut (`json` ou `txt` par exemple) hébergé en ligne.
 
-Un seul attribut pour ce composant : `src` qui sert à indiquer la source de l’élément à afficher.
+Un seul attribut pour ce composant : `src` qui sert à indiquer la source de l’élément à afficher.
 
 **Exemple**
 
@@ -116,7 +116,7 @@ La publication de chronologies sur Juncture utilise l’outil TimelineJS de Knig
 
 Ici le plus gros consiste à construire la frise avec Knightlab en suivant les instructions données ici : https://timeline.knightlab.com/#make
 
-Knightlab fournit une URL au format suivant (la liste des paramètres peut varier) :  
+Knightlab fournit une URL au format suivant (la liste des paramètres peut varier) :  
 
 ```html 
 https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?
@@ -147,17 +147,17 @@ Notons qu’on obtient le même résultat avec `ve-iframe` et l’URL fournie pa
 
 ### Visualiseur IIIF (`ve-image`)
 
-L’International Image Interoperability Framework (IIIF) est un cadre de travail pour interagir avec des images de haute qualité. L'ajout, dans votre essai, d'images partagées dans le cadre de IIIF permet donc de proposer un hyperzoom, de présenter des galeries d’images, ou encore des images annotées et commentées. Bref, de rendre plus dynamique l'interaction avec une image.
+L’International Image Interoperability Framework (IIIF) est un cadre de travail pour interagir avec des images de haute qualité. L’ajout, dans votre essai, d’images partagées dans le cadre de IIIF permet donc de proposer un hyperzoom, de présenter des galeries d’images, ou encore des images annotées et commentées. Bref, de rendre plus dynamique l’interaction avec une image.
 
-Les images partagées à l'aide de IIIF (ou images IIIF) peuvent être intégrées de deux manières :  
-- soit en donnant le lien direct vers l'image (généralement .jpg ou .png), un peu à la manière de `ve-graphic`.
-- soit en utilisant le lien vers le `manifest` de l'image ou de la série d'images.
+Les images partagées à l’aide de IIIF (ou images IIIF) peuvent être intégrées de deux manières :  
+- soit en donnant le lien direct vers l’image (généralement .jpg ou .png), un peu à la manière de `ve-graphic`.
+- soit en utilisant le lien vers le `manifest` de l’image ou de la série d’images.
 
 Dans les deux cas, on utilise le composant `ve-image`, accompagné de plusieurs attributs détaillés ci-dessous.
 
 #### Visualiseur IIIF avec un lien vers une image
 
-On utilise l'élément `<param ve-image />` et l'attribut `url=""` pour indiquer le lien vers l'image. 
+On utilise l’élément `<param ve-image />` et l’attribut `url=""` pour indiquer le lien vers l’image. 
 
 **Exemple**
 ```html
@@ -171,9 +171,9 @@ On utilise l'élément `<param ve-image />` et l'attribut `url=""` pour indiquer
 
 #### Visualiseur IIIF via un manifest IIIF
 
-Un *manifest IIIF* est un fichier de texte (.json) qui sert de point d'entrée vers une ou plusieurs images constituant un ensemble. L'avantage de tels fichiers réside dans le fait qu'en plus de lister les adresses des images, l'ensemble est ainsi accompagné de métadonnées (titre, auteur, license, etc). 
+Un *manifest IIIF* est un fichier de texte (.json) qui sert de point d’entrée vers une ou plusieurs images constituant un ensemble. L’avantage de tels fichiers réside dans le fait qu’en plus de lister les adresses des images, l’ensemble est ainsi accompagné de métadonnées (titre, auteur, license, etc). 
 
-On utilise l'élément `<param ve-image />` et l'attribut `manifest=""` pour indiquer le lien vers le manifest. Les métadonnées inclues dans le manifest seront affichés, en plus de l'image.
+On utilise l’élément `<param ve-image />` et l’attribut `manifest=""` pour indiquer le lien vers le manifest. Les métadonnées inclues dans le manifest seront affichés, en plus de l’image.
 
 **Exemple**
 ```html
@@ -185,14 +185,14 @@ On utilise l'élément `<param ve-image />` et l'attribut `manifest=""` pour ind
 <param ve-image manifest="" />
 ```
 
-Lorsqu'un manifest liste plusieurs image, Juncture n'en affiche qu'une, par défaut la première de l'ensemble. 
+Lorsqu’un manifest liste plusieurs image, Juncture n’en affiche qu’une, par défaut la première de l’ensemble. 
 
 **Exemple**
 ```html
 <param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/bpt6k877400g/manifest.json" />
 ```
 
-Pour choisir quelle image doit être affichée, on utilise l'attribut `seq`. Attention, certains manifests ne sont malheureusement pas compatibles avec cette option.  
+Pour choisir quelle image doit être affichée, on utilise l’attribut `seq`. Attention, certains manifests ne sont malheureusement pas compatibles avec cette option.  
 
 **Exemple**
 ```html
@@ -202,10 +202,10 @@ Pour choisir quelle image doit être affichée, on utilise l'attribut `seq`. Att
 
 #### Option avancées
 
-Plusieurs attributs peuvent être ajoutées, quelle que soit l'approche adoptée. Les plus utiles sont : 
+Plusieurs attributs peuvent être ajoutées, quelle que soit l’approche adoptée. Les plus utiles sont : 
 
-- `label` : ajouter un titre à l'image
-- `description` : ajouter une description à l'image
+- `label` : ajouter un titre à l’image
+- `description` : ajouter une description à l’image
 - `license` : ajouter une licence 
 
 **Exemple**
@@ -233,7 +233,7 @@ Autres options:
 | `seq` | The seq attribute can be used to select a specific image in a manifest if there is more than one image, such as in a book manifest. This attribute accepts the sequence or page number of the desired image. |
 
 
-### Faire un carrousel d'image
+### Faire un carrousel d’image
 Il est possible de créer un carrousel en plaçant plusieurs éléments `<param ve-image>` à la suite les uns des autres. Attention, sans ligne vide entre chaque bloc. 
 
 **Exemple**
