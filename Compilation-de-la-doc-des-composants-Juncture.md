@@ -147,47 +147,80 @@ Notons qu’on obtient le même résultat avec `ve-iframe` et l’URL fournie pa
 
 ### Visualiseur IIIF (`ve-image`)
 
-L’International Image Interoperability Framework (IIIF) est un cadre de travail pour interagir avec des images de haute qualité.
+L’International Image Interoperability Framework (IIIF) est un cadre de travail pour interagir avec des images de haute qualité. L'ajout, dans votre essai, d'images partagées dans le cadre de IIIF permet donc de proposer un hyperzoom, de présenter des galeries d’images, ou encore des images annotées et commentées. Bref, de rendre plus dynamique l'interaction avec une image.
 
-Le composant IIIF de Juncture permet de proposer un hyperzoom, de présenter des galeries d’images, ou encore des images annotées et commentées.
+Les images partagées à l'aide de IIIF (ou images IIIF) peuvent être intégrées de deux manières :  
+- soit en donnant le lien direct vers l'image (généralement .jpg ou .png), un peu à la manière de `ve-graphic`.
+- soit en utilisant le lien vers le `manifest` de l'image ou de la série d'images.
 
-➡️ voir [Options pour le visualiseur IIIF](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Image-Tag#options)
-➡️ voir [Options avancées](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Image-Tag#interactions)
+Dans les deux cas, on utilise le composant `ve-image`, accompagné de plusieurs attributs détaillés ci-dessous.
 
-Avec un manifest IIIF :
+#### Visualiseur IIIF avec un lien vers une image
+
+On utilise l'élément `<param ve-image />` et l'attribut `url=""` pour indiquer le lien vers l'image. 
+
+**Exemple**
 ```html
-<param ve-image
-    manifest="" # lien vers manifest.json
-/>
-```
-Les métadonnées associées au manifest sont en partie importées. Attention, si le manifest renvoit à plusieurs images, une seule image est affichée (par défaut, la première voir les option `seq` et `ref` pour modifier cela).
-
-En pointant vers une image spécifiquement :
-```html
-<param ve-image
-    url="" # lien vers image (JPG ou PNG seulement) servi par IIIF
-/>
+<param ve-image url="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53197052n/f1/full/full/0/native.jpg" />
 ```
 
-Ajouter texte alternatif et description (inutile avec manifest):
+**Copiez ce bloc-ci**
 ```html
-<param ve-image
-    ...
-    label=""
-    description=""
-/>
+<param ve-image url="" />
 ```
 
-Ajouter la licence : 
+#### Visualiseur IIIF via un manifest IIIF
 
+Un *manifest IIIF* est un fichier de texte (.json) qui sert de point d'entrée vers une ou plusieurs images constituant un ensemble. L'avantage de tels fichiers réside dans le fait qu'en plus de lister les adresses des images, l'ensemble est ainsi accompagné de métadonnées (titre, auteur, license, etc). 
+
+On utilise l'élément `<param ve-image />` et l'attribut `manifest=""` pour indiquer le lien vers le manifest. Les métadonnées inclues dans le manifest seront affichés, en plus de l'image.
+
+**Exemple**
 ```html
-<param ve-image
-    ...
-    license="CC BY-SA"
-/>
+<param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53197052n/manifest.json" />
 ```
+
+**Copiez ce bloc-ci**
+```html
+<param ve-image manifest="" />
+```
+
+Lorsqu'un manifest liste plusieurs image, Juncture n'en affiche qu'une, par défaut la première de l'ensemble. 
+
+**Exemple**
+```html
+<param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/bpt6k877400g/manifest.json" />
+```
+
+Pour choisir quelle image doit être affichée, on utilise l'attribut `seq`. Attention, certains manifests ne sont malheureusement pas compatibles avec cette option.  
+
+**Exemple**
+```html
+<param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/bpt6k877400g/manifest.json" seq="98" />
+```
+
+
+#### Option avancées
+
+Plusieurs attributs peuvent être ajoutées, quelle que soit l'approche adoptée. Les plus utiles sont : 
+
+- `label` : ajouter un titre à l'image
+- `description` : ajouter une description à l'image
+- `license` : ajouter une licence 
+
+**Exemple**
+```html
+<param ve-image url="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53197052n/f1/full/full/0/native.jpg" label="Maison à construire soi-même" description="Page issue du Journal des Enfants" license="CC BY-SA" />
+```
+
+**Copiez ce bloc-ci**
+```html
+<param ve-image url="" label="" description="" license="" />
+```
+
 
 Autres options: 
+
 | attribut | effet |
 | :------- | :---- |
 | `fit` | This attribute defines how an image will be scaled or cropped in the image viewer window. Possible values: `contain`, `cover` (default)
@@ -199,32 +232,21 @@ Autres options:
 | `ref` | A reference ID (numerical integers) that is used to identify images when multiple are present in one viewer. This is used when a specific image or specific image and region needs to be shown when specified text is clicked. | 
 | `seq` | The seq attribute can be used to select a specific image in a manifest if there is more than one image, such as in a book manifest. This attribute accepts the sequence or page number of the desired image. |
 
-Exemples :  
 
-``` html
-# manifest de la BnF avec une seule image
-<param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53125897q/manifest.json" 
-    license="CC BY-SA"/>
+### Faire un carrousel d'image
+Il est possible de créer un carrousel en plaçant plusieurs éléments `<param ve-image>` à la suite les uns des autres. Attention, sans ligne vide entre chaque bloc. 
 
-# manifest de la BnF avec plusieurs images, où l'on cible la 11e
-<param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b10539087h/manifest.json" 
-    license="CC BY-SA"
-    seq="10"/>
-
-# URL vers une image servie par IIIF, les métadonnées doivent être ajoutées manuellement
-<param ve-image url="https://gallica.bnf.fr/iiif/ark:/12148/btv1b10539087h/f18/full/1500/0/native.jpg" 
-    license="CC BY-SA"
-    description="Le Nouvel Opéra de Paris"
-    fit="contain"/>
-```
-
-Pour créer un carrousel on peut mettre les composants à la suite les uns des autres :  
-
+**Exemple**
 ``` html
 <param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b53125897q/manifest.json" license="CC BY-SA">
 <param ve-image manifest="https://gallica.bnf.fr/iiif/ark:/12148/btv1b10539087h/manifest.json" license="CC BY-SA" seq="10">
 <param ve-image url="https://gallica.bnf.fr/iiif/ark:/12148/btv1b10539087h/f18/full/1500/0/native.jpg" license="CC BY-SA" description="Le Nouvel Opéra de Paris" fit="contain"/>
 ```
+
+
+➡️ voir [Options pour le visualiseur IIIF](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Image-Tag#options)
+➡️ voir [Options avancées](https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Image-Tag#interactions)
+
 
 ---
 
@@ -233,6 +255,7 @@ Pour créer un carrousel on peut mettre les composants à la suite les uns des a
 - Map (`ve-map`) et Map Layer (`ve-map-layer`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Map-Tag et https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Map-Layer-Tag
 - Network (`ve-vis-network`, `ve-d3plus-network`, & `ve-d3plus-ring-network`) : https://github.com/jstor-labs/juncture/wiki/Visual-Essay-Network-Tags
 
+<!--
 Pour naviguer dans la carte
 
 ```html
@@ -243,6 +266,7 @@ Ensuite on continue
 <param ve-map ve-map center="48.4501730, -68.5213712" zoom="13.5"/>
 <param ve-map-layer geojson url="https://raw.githubusercontent.com/digitalArtHistory/recits-numeriques/main/27/artRimouski.geojson" title="Art Public Rimouski" active/> 
 ```
+-->
 
 ---
 
