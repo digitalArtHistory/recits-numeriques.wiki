@@ -277,6 +277,20 @@ Ensuite on continue
 ```
 -->
 
+Utilitaire pour créer un fichier GeoJSON : https://geojson.io
+- géolocaliser les points
+- télécharger le fichier GeoJSON sur votre ordinateur
+- importer le fichier sur GitHub dans votre répertoire
+
+Le composant `ve-map` permet d’afficher une carte, l’attribut `center` donne les coordonnées sur laquelle cette carte est centrée, `zoom` le niveau de zoom (à régler de visu).
+
+Pour afficher des données sur la carte, on ajoute un élément `ve-map-layer` avec un attribut `geojson` vide, et `url` qui pointe vers le fichier. Si le fichier est situé dans le même répertoire : `./nomFichier.geojson`.
+
+```html
+<param ve-map ve-map center="48.4501730, -68.5213712" zoom="13.5"/>
+<param ve-map-layer geojson url="https://raw.githubusercontent.com/digitalArtHistory/recits-numeriques/main/27/artRimouski.geojson" title="Art Public Rimouski" active/> 
+```
+
 ---
 
 ## Notes
